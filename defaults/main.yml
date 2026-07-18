@@ -1,0 +1,37 @@
+---
+# defaults file for vector-role
+# Overridable parameters — set via group_vars / host_vars / playbook vars
+
+# Vector package version (used to build download URL if vector_url is not set)
+vector_version: "0.21.2"
+
+# Full URL to Vector .deb package
+vector_url: "https://packages.timber.io/vector/{{ vector_version }}/vector_{{ vector_version }}-1_amd64.deb"
+
+# Where to download the .deb on the remote host
+vector_deb_path: "./vector.deb"
+
+# Destination for Vector configuration file
+vector_config_path: "vector.yml"
+
+# Vector configuration (rendered into vector.yml via to_nice_yaml)
+# Override clickhouse endpoint with hostvars in inventory/group_vars
+vector_config:
+  sources:
+    our_log:
+      type: file
+      ignore_older_secs: 600
+      include:
+        - /home/ubuntu/logs/*.log
+      read_from: beginning
+  sinks:
+    to_clickhouse:
+      type: clickhouse
+      inputs:
+        - our_log
+      database: logs
+      endpoint: "http://127.0.0.1:8123"
+      table: my_table
+      compression: gzip
+      healthcheck: false
+      skip_unknown_fields: true

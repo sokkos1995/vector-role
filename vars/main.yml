@@ -1,0 +1,6 @@
+---
+# vars file for vector-role
+# Role-internal constants (prefer not to override)
+
+vector_package_mode: "0644"
+vector_config_mode: "0644"

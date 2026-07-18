@@ -1,0 +1,20 @@
+---
+# tasks file for vector-role
+
+- name: Vector | Download deb
+  ansible.builtin.get_url:
+    url: "{{ vector_url }}"
+    dest: "{{ vector_deb_path }}"
+    mode: "{{ vector_package_mode }}"
+
+- name: Vector | Install deb
+  become: true
+  ansible.builtin.apt:
+    deb: "{{ vector_deb_path }}"
+
+- name: Vector | Template config
+  ansible.builtin.template:
+    src: vector.yml.j2
+    dest: "{{ vector_config_path }}"
+    mode: "{{ vector_config_mode }}"
+    owner: "{{ ansible_user_id }}"
